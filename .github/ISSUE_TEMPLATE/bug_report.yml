@@ -1,0 +1,32 @@
+name: تقرير خلل
+description: الإبلاغ عن سلوك خاطئ قابل لإعادة الإنتاج
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: الوصف
+      description: ما الذي حدث وما الذي كنت تتوقعه؟
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: خطوات إعادة الإنتاج
+      placeholder: |
+        1. افتح ...
+        2. نفذ ...
+        3. لاحظ ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: البيئة
+      description: إصدار Rust وNode ونظام التشغيل وحالة Docker
+  - type: textarea
+    id: evidence
+    attributes:
+      label: الأدلة
+      description: السجلات أو لقطة الخطأ بدون أسرار أو بيانات عملاء

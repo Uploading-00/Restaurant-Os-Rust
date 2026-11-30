@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS user_roles;
+ALTER TABLE users DROP COLUMN IF EXISTS updated_at;
+ALTER TABLE users DROP COLUMN IF EXISTS is_active;

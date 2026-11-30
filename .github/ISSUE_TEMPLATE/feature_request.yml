@@ -1,0 +1,37 @@
+name: طلب ميزة
+description: اقتراح ميزة أو شريحة جديدة للمشروع
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: المشكلة
+      description: ما التدفق أو العائق الذي تحاول حلّه؟
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: الحل المقترح
+      description: صف السلوك المطلوب وشاشات أو مسارات API المعنية.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: معايير القبول
+      placeholder: |
+        - يجب أن ...
+        - الاختبار يجب أن ...
+  - type: dropdown
+    id: area
+    attributes:
+      label: المجال
+      options:
+        - API/Backend
+        - الواجهة
+        - قاعدة البيانات
+        - المطبخ/KDS
+        - الدفع/الوردية
+        - التوثيق

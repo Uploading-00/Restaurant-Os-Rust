@@ -1,0 +1,21 @@
+- name: bug
+  description: سلوك خاطئ أو انحدار
+  color: d73a4a
+- name: enhancement
+  description: ميزة أو تحسين جديد
+  color: a2eeef
+- name: documentation
+  description: توثيق أو أمثلة
+  color: 0075ca
+- name: backend
+  description: Rust API أو قاعدة بيانات
+  color: 0e8a16
+- name: frontend
+  description: واجهة React أو POS
+  color: 5319e7
+- name: security
+  description: مسألة أمنية حساسة
+  color: b60205
+- name: blocked
+  description: معطل بمتطلب خارجي
+  color: fbca04
