@@ -7,7 +7,7 @@ use diesel_async::{AsyncConnection, AsyncPgConnection, RunQueryDsl};
 use uuid::Uuid;
 
 use crate::DbError;
-use crate::schema::{items, kitchen_queue, order_items, orders, restaurants};
+use crate::schema::{items, kitchen_queue, order_items, orders, restaurants, stations};
 
 pub struct PricedLine {
     pub item_id: Uuid,
@@ -127,19 +127,31 @@ pub async fn submit_order(
             return Err(DbError::Conflict("order is not in draft state".to_owned()));
         }
 
+        // P4.1: one line-level ticket per order line, carrying the item name,
+        // quantity and station snapshot so the KDS never re-reads the catalog.
         let lines = order_items::table
             .filter(order_items::order_id.eq(order_id))
-            .select(order_items::id)
-            .load::<Uuid>(&mut *conn)
+            .left_join(items.on(items.id.eq(order_items::item_id)))
+            .left_join(stations.on(stations.id.eq(items::station_id.nullable())))
+            .select((
+                order_items::id,
+                order_items::name_snapshot,
+                order_items::quantity,
+                stations.name.nullable(),
+            ))
+            .load::<(Uuid, String, i32, Option<String>)>(&mut *conn)
             .await?;
-        for _line_id in lines {
+        for (line_id, name_snapshot, quantity, station) in lines {
             diesel::insert_into(kitchen_queue::table)
                 .values((
                     kitchen_queue::id.eq(Uuid::new_v4()),
                     kitchen_queue::tenant_id.eq(tenant_id),
                     kitchen_queue::branch_id.eq(branch_id),
                     kitchen_queue::order_id.eq(order_id),
-                    kitchen_queue::station.eq("main"),
+                    kitchen_queue::station.eq(station.unwrap_or_else(|| "main".to_owned())),
+                    kitchen_queue::line_id.eq(line_id),
+                    kitchen_queue::name_snapshot.eq(name_snapshot),
+                    kitchen_queue::quantity.eq(quantity),
                 ))
                 .execute(&mut *conn)
                 .await?;
