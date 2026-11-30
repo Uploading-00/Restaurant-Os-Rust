@@ -9,7 +9,7 @@ license = "MIT"
 publish = false
 
 [workspace.dependencies]
-actix-multipart = "0.7"
+actix-multipart = "0.8"
 actix-session = { version = "0.12", features = ["cookie-session"] }
 actix-web = "4.20"
 argon2 = "0.6"
