@@ -66,6 +66,10 @@ const MIGRATIONS: &[(&str, &str)] = &[
         "0013_orders_ops",
         include_str!("../migrations/0013_orders_ops/up.sql"),
     ),
+    (
+        "0014_kitchen_full",
+        include_str!("../migrations/0014_kitchen_full/up.sql"),
+    ),
 ];
 
 /// Shared PostgreSQL connection pool.
