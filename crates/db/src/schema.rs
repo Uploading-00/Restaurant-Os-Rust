@@ -229,6 +229,25 @@ diesel::table! {
         created_at -> Timestamptz,
         fired_at -> Nullable<Timestamptz>,
         completed_at -> Nullable<Timestamptz>,
+        line_id -> Nullable<Uuid>,
+        name_snapshot -> Nullable<Text>,
+        quantity -> Nullable<Int4>,
+        ready_at -> Nullable<Timestamptz>,
+    }
+}
+
+diesel::table! {
+    kds_devices (id) {
+        id -> Uuid,
+        tenant_id -> Uuid,
+        branch_id -> Uuid,
+        name -> Text,
+        stations -> Array<Text>,
+        fullscreen -> Bool,
+        sound_enabled -> Bool,
+        last_seen_at -> Nullable<Timestamptz>,
+        created_at -> Timestamptz,
+        updated_at -> Timestamptz,
     }
 }
 
@@ -277,5 +296,6 @@ diesel::allow_tables_to_appear_in_same_query!(
     orders,
     order_items,
     kitchen_queue,
+    kds_devices,
     ledger_entries,
 );
